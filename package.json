@@ -10,7 +10,6 @@
     "deploy:docs": "bash ./copy-docs.sh"
   },
   "dependencies": {
-    "@pravosleva/reactive-engine": "file:../reactive-engine",
     "leaflet": "^1.9.4",
     "vue": "^3.5.13"
   },

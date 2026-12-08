@@ -1,27 +1,18 @@
 <script setup lang="ts">
 import { computed, inject } from 'vue'
-import { useReactiveValue } from '@pravosleva/reactive-engine/vue'
-import { FlightRadarService } from '../FlightRadarService'
+import type { FlightRadarStore } from '../useFlightRadar'
 
-const radar = inject<FlightRadarService>('FlightRadarService')!
-
-const rawSidebarCollapsed = useReactiveValue(radar.isSidebarCollapsed)
-const rawFilteredPlanes = useReactiveValue(radar.filteredPlanes)
-const rawPinnedHexes = useReactiveValue(radar.pinnedHexes)
-const rawSearchQuery = useReactiveValue(radar.searchQuery)
-const rawShowOnlyPinned = useReactiveValue(radar.showOnlyPinned)
-const rawSelectedPlane = useReactiveValue(radar.selectedPlane)
-const rawRouteInfo = useReactiveValue(radar.routeInfo)
-const rawSelectedHex = useReactiveValue(radar.selectedHex)
-
-const isSidebarCollapsed = computed(() => rawSidebarCollapsed.value)
-const filteredPlanes = computed(() => rawFilteredPlanes.value)
-const pinnedHexes = computed(() => rawPinnedHexes.value)
-const searchQuery = computed(() => rawSearchQuery.value)
-const showOnlyPinned = computed(() => rawShowOnlyPinned.value)
-const selectedPlane = computed(() => rawSelectedPlane.value)
-const routeInfo = computed(() => rawRouteInfo.value)
-const selectedHex = computed(() => rawSelectedHex.value)
+const radar = inject<FlightRadarStore>('FlightRadarStore')!
+const {
+  isSidebarCollapsed,
+  filteredPlanes,
+  pinnedHexes,
+  searchQuery,
+  showOnlyPinned,
+  selectedPlane,
+  routeInfo,
+  selectedHex,
+} = radar
 
 const headerTitle = computed(() =>
   isSidebarCollapsed.value
@@ -32,7 +23,7 @@ const headerTitle = computed(() =>
 const pinnedCount = computed(() => pinnedHexes.value.size)
 
 function onSearchInput(event: Event): void {
-  radar.searchQuery.value = (event.target as HTMLInputElement).value
+  searchQuery.value = (event.target as HTMLInputElement).value
 }
 </script>
 

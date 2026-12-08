@@ -1,22 +1,9 @@
 <script setup lang="ts">
-import { computed, inject } from 'vue'
-import { useReactiveValue } from '@pravosleva/reactive-engine/vue'
-import type { ISignalLike } from '@pravosleva/reactive-engine'
-import { FlightRadarService } from '../FlightRadarService'
+import { inject } from 'vue'
+import type { FlightRadarStore } from '../useFlightRadar'
 
-const radar = inject<FlightRadarService>('FlightRadarService')!
-
-const bind = <T>(sig: ISignalLike<T>) => {
-  const raw = useReactiveValue(sig)
-  return computed(() => raw.value)
-}
-
-const isHudCollapsed = bind(radar.isHudCollapsed)
-const backoffMs = bind(radar.backoffMs)
-const modeLabel = bind(radar.modeLabel)
-const planes = bind(radar.planes)
-const pollTick = bind(radar.pollTick)
-const isPaused = bind(radar.isPaused)
+const radar = inject<FlightRadarStore>('FlightRadarStore')!
+const { isHudCollapsed, backoffMs, modeLabel, planes, pollTick, isPaused } = radar
 </script>
 
 <template>
